@@ -243,7 +243,8 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 .pcard .meter i.on { background: var(--lv, #7DF0B5); border: 2px solid var(--lv, #7DF0B5); box-shadow: 0 0 8px var(--lv, #7DF0B5); }
 .pcard .initname { margin: 8px 16px 0; font-family: var(--font-display); font-weight: 700; font-size: .85rem; line-height: 1.55; }
 .pcard .en { color: rgba(242,247,243,.8); }
-.pcard .name { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; margin-top: 8px; line-height: 1.4; }
+.pcard .name { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; margin: 8px auto 0; line-height: 1.4; width: fit-content; max-width: calc(100% - 28px); padding: 3px 16px; border-radius: 14px; background: #fff; }
+.pcard .name span { background: linear-gradient(90deg, #6A2AA0, #1F6DBE); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #6A2AA0; }
 .pcard .role { font-size: .9rem; opacity: .92; }
 .pcard .level { display: inline-block; margin-top: 8px; padding: 2px 14px; border-radius: 999px; background: #fff; color: var(--lv, #0B3D28); font-family: var(--font-display); font-weight: 800; font-size: .84rem; line-height: 1.5; }
 .pcard .level .en { color: var(--lv, #0B3D28); opacity: .85; font-weight: 600; }
@@ -661,7 +662,7 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
     var mt = el('div', 'meter'); mt.setAttribute('role', 'img'); mt.setAttribute('aria-label', AR(cnt) + ' من ٣ مهام منجزة (' + cnt + ' of 3 missions completed)');
     d.miss.forEach(function (m) { mt.appendChild(el('i', m ? 'on' : '')); }); c.appendChild(mt);
     c.appendChild(bi('p', 'initname', 'مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', 'Diploma Section Initiative for Cyber and National Intellectual Awareness'));
-    c.appendChild(el('div', 'name', d.name));
+    var nmBox = el('div', 'name'); nmBox.appendChild(el('span', '', d.name)); c.appendChild(nmBox);
     c.appendChild(bi('div', 'role', 'مشارك في مبادرة قسم الدبلوما', 'Diploma Section initiative participant'));
     c.appendChild(bi('div', 'level', lv.ar, lv.en));
     var bd = el('div', 'badges');
@@ -749,7 +750,15 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
     txt('مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', '700 15px ' + FD, '#F2F7F3', 24, W - 56);
     txt('Diploma Section Initiative for Cyber and National Intellectual Awareness', '400 11.5px ' + FB, 'rgba(242,247,243,.82)', 16, W - 56, 'ltr');
     y += 8;
-    txt(d.name, '800 26px ' + FD, '#FFFFFF', 36, W - 44);
+    var nFont = '800 26px ' + FD, nLines = wrap(d.name, nFont, W - 72, 'rtl'), nLh = 36, nW = 0;
+    if (draw) { c.direction = 'rtl'; c.font = nFont; nLines.forEach(function (l) { nW = Math.max(nW, c.measureText(l).width); }); }
+    var nPW = Math.min(W - 40, Math.max(nW + 36, 120)), nPH = nLines.length * nLh + 8;
+    if (draw) {
+      c.save(); c.fillStyle = '#fff'; rrect(c, cx - nPW / 2, y + 2, nPW, nPH, 14); c.fill(); c.restore();
+      var ng = c.createLinearGradient(cx - nPW / 2, 0, cx + nPW / 2, 0); ng.addColorStop(0, '#6A2AA0'); ng.addColorStop(1, '#1F6DBE');
+      nLines.forEach(function (l, i) { c.fillStyle = ng; c.fillText(l, cx, y + 2 + 4 + (i + 1) * nLh - nLh * 0.27); });
+    }
+    y += nPH + 4;
     txt('مشارك في مبادرة قسم الدبلوما', '400 14px ' + FB, 'rgba(242,247,243,.92)', 22, W - 40);
     txt('Diploma Section initiative participant', '400 11px ' + FB, 'rgba(242,247,243,.8)', 15, W - 40, 'ltr');
     y += 8;
