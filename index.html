@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
 <style>
-/* نموذج أولي لموقع قسم الدبلوما: هوية المبادرة الأم (أخضر داكن + نيون خافت) مع لمسة من لوني شعار القسم (بنفسجي وأزرق) */
+/* موقع قسم الدبلوما: هوية المبادرة الأم (أخضر داكن + نيون خافت) مع لمسة من لوني شعار القسم (بنفسجي وأزرق) */
 :root {
   color-scheme: light;
   --bg: #F2F5F1; --surface: #FFFFFF; --fg: #10231A; --muted: #485D51;
@@ -225,6 +225,57 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 @media (min-width: 700px) { body { font-size: 19px; } .wrap { max-width: 900px; } }
 @media (forced-colors: active) { .choice, .step, .svc, .msg, .quote, .result, .summary { border: 1px solid CanvasText; } .choice.is-good { border-width: 3px; } }
 @media (prefers-reduced-motion: reduce) { .choice { transition: none; } }
+
+/* ===== بطاقات المشاركين (بلا وجه) ===== */
+.cards-sec { margin-top: 34px; }
+.pcard { position: relative; isolation: isolate; overflow: hidden; width: min(100%, 290px); margin-inline: auto; border-radius: 18px; background: #0B3D28; color: #F2F7F3; padding: 0 0 12px; text-align: center;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.25), 0 0 22px var(--neon-glow); }
+.pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; opacity: .09; -webkit-mask: url("emblem-outline.png") center 66% / auto 62% no-repeat; mask: url("emblem-outline.png") center 66% / auto 62% no-repeat; }
+.pcard .bar { height: 8px; background: var(--dp-grad); }
+.pcard .logos { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 9px 14px 0; }
+.pcard .logos img { height: 28px; width: auto; }
+.pcard .tagline { font-family: var(--font-display); font-weight: 700; font-size: .85rem; margin-top: 4px; }
+.pcard .nca { width: min(200px, 70%); margin: 10px auto 0; padding: 7px 11px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px var(--lv, #8A9A92), 0 0 18px var(--neon-glow); }
+.pcard .nca img { display: block; width: 100%; height: auto; }
+.pcard .meter { display: flex; gap: 6px; width: min(200px, 70%); margin: 8px auto 0; }
+.pcard .meter i { flex: 1; height: 8px; border-radius: 6px; border: 2px dashed rgba(255,255,255,.5); }
+.pcard .meter i.on { background: var(--lv, #7DF0B5); border: 2px solid var(--lv, #7DF0B5); box-shadow: 0 0 8px var(--lv, #7DF0B5); }
+.pcard .initname { margin: 8px 16px 0; font-family: var(--font-display); font-weight: 700; font-size: .85rem; line-height: 1.55; }
+.pcard .en { color: rgba(242,247,243,.8); }
+.pcard .name { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; margin-top: 8px; line-height: 1.4; }
+.pcard .role { font-size: .9rem; opacity: .92; }
+.pcard .level { display: inline-block; margin-top: 8px; padding: 2px 14px; border-radius: 999px; background: #fff; color: var(--lv, #0B3D28); font-family: var(--font-display); font-weight: 800; font-size: .84rem; line-height: 1.5; }
+.pcard .level .en { color: var(--lv, #0B3D28); opacity: .85; font-weight: 600; }
+.pcard .badges { display: flex; justify-content: center; gap: 6px; margin: 9px 10px 0; flex-wrap: wrap; }
+.pcard .badge { display: inline-flex; flex-direction: column; align-items: center; min-width: 80px; padding: 3px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); font-size: .78rem; line-height: 1.35; }
+.pcard .badge b { font-family: var(--font-display); font-size: .84rem; }
+.pcard .badge.on { border-color: #7DF0B5; background: rgba(57,255,160,.16); } .pcard .badge.on b::before { content: "✓ "; }
+.pcard .pledge { margin: 10px 14px 0; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.1); font-weight: 700; font-size: .85rem; line-height: 1.7; }
+.pcard .tags { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+.pcard .tags span { font-family: var(--font-display); font-weight: 800; font-size: .8rem; padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); }
+.pcard .month { display: inline-block; margin-top: 8px; padding: 0 14px; border-radius: 999px; background: var(--dp-grad); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .8rem; }
+.pcard .ex { position: absolute; top: 14px; inset-inline-start: 10px; z-index: 1; padding: 0 10px; border-radius: 999px; background: #FFF3CD; color: #3D2B00; font-size: .72rem; font-weight: 700; line-height: 1.6; }
+.pc-stage { position: relative; margin-top: 14px; padding: 16px 0 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.pc-slides { display: grid; }
+.pc-slide { grid-area: 1 / 1; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; padding-inline: 56px; }
+.pc-slide.on { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+.pc-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 1.5rem; cursor: pointer; z-index: 2; padding: 0 0 4px; }
+.pc-prev { right: 8px; } .pc-next { left: 8px; }
+.pc-bar { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.pc-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); background: transparent; padding: 0; cursor: pointer; }
+.pc-dot::after { content: ""; position: absolute; inset: -14px -4px; }
+.pc-dot[aria-current="true"] { background: var(--accent); border-color: var(--accent); width: 26px; border-radius: 6px; }
+.pc-pause { margin-inline-start: 12px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--fg); font: inherit; font-size: .82rem; cursor: pointer; }
+.pc-nav:focus-visible, .pc-dot:focus-visible, .pc-pause:focus-visible, .mycard input:focus-visible { outline: 3px solid var(--dp-blue); outline-offset: 2px; }
+.mycard { display: grid; gap: 22px; margin-top: 16px; align-items: start; }
+@media (min-width: 760px) { .mycard { grid-template-columns: 1fr 340px; } }
+.mycard .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.mycard label { display: block; font-weight: 700; }
+.mycard input { width: 100%; min-height: 46px; margin-top: 6px; font: inherit; font-size: 1rem; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.mycard .err { margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+@media (forced-colors: active) { .pcard, .pc-stage, .mycard .panel { border: 1px solid CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .pc-slide, .pc-slide.on { transition: none; } }
+.sub-h { margin-top: 26px; font-size: 1.2rem; font-weight: 800; } .sub-h .en { font-size: .6em; font-family: var(--font-display); }
 </style>
 </head>
 <body>
@@ -283,11 +334,15 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 <div class="slide"><img class="bg" src="n9.jpg" alt="" aria-hidden="true"><img class="fg" src="n9.jpg" alt="ملصق «آمن»: فحص الملفات خطوة استباقية تعزز الأمان (Aamn poster: Checking files is a proactive step that strengthens safety)" loading="lazy"></div>
 <div class="slide"><img class="bg" src="n10.jpg" alt="" aria-hidden="true"><img class="fg" src="n10.jpg" alt="ملصق «آمن»: الرقابة الأبوية حماية للأطفال (Aamn poster: Parental controls protect children)" loading="lazy"></div>
 <div class="slide"><img class="bg" src="n11.jpg" alt="" aria-hidden="true"><img class="fg" src="n11.jpg" alt="ملصق «آمن»: أجهزة ذكية في المنزل تتطلب حماية مستمرة (Aamn poster: Smart devices at home need continuous protection)" loading="lazy"></div>
+<div class="slide"><img class="bg" src="n12.jpg" alt="" aria-hidden="true"><img class="fg" src="n12.jpg" alt="ملصق «آمن»: التطبيقات تطلب صلاحيات وأنت صاحب القرار، امنح صلاحية الوصول إلى الموقع والصور وجهات الاتصال والكاميرا عند الحاجة فقط (Aamn poster: apps ask for permissions and you make the decision; grant access to location, photos, contacts and camera only when needed)" loading="lazy"></div>
+<div class="slide"><img class="bg" src="n13.jpg" alt="" aria-hidden="true"><img class="fg" src="n13.jpg" alt="ملصق «آمن» بمناسبة يوم الطفل: قبل أن يتّسع عالمهم عزز أمانهم، بادر بتفعيل الرقابة الأبوية لأطفالك بما يناسب أعمارهم (Aamn poster for Children’s Day: before their world widens, strengthen their safety; enable parental controls suited to your children’s ages)" loading="lazy"></div>
+<div class="slide"><img class="bg" src="n14.jpg" alt="" aria-hidden="true"><img class="fg" src="n14.jpg" alt="ملصق «آمن»: صلاحيات محدودة حماية ممتدة، راجع الصلاحيات الممنوحة للتطبيقات واقصرها على ما هو ضروري فقط (Aamn poster: limited permissions, extended protection; review the permissions granted to apps and limit them to what is necessary)" loading="lazy"></div>
       <button class="c-btn c-prev" id="c-prev" type="button" aria-label="الملصق السابق (Previous poster)">›</button>
       <button class="c-btn c-next" id="c-next" type="button" aria-label="الملصق التالي (Next poster)">‹</button>
       <div class="c-bar"><div class="c-dots" id="c-dots"></div><span class="c-count" id="c-count"></span><button class="c-pause" id="c-pause" type="button">إيقاف · Pause</button></div>
     </div>
     <p class="fineprint">المواد من برنامج «آمن» التابع للهيئة الوطنية للأمن السيبراني، وتُعرض هنا للتوعية. هذه الصفحة مدرسية وليست رسمية.<span class="en" lang="en" dir="ltr">Materials from the Aamn program of the National Cybersecurity Authority, shown here for awareness. This is a school page, not an official one.</span></p>
+    <p class="fineprint">لمتابعة برنامج «آمن» على منصة X: <a href="https://x.com/Aamn_ksa" target="_blank" rel="noopener" dir="ltr">@Aamn_ksa</a><span class="en" lang="en" dir="ltr">Follow the Aamn program on X: <a href="https://x.com/Aamn_ksa" target="_blank" rel="noopener">@Aamn_ksa</a></span></p>
   </section>
   <section id="tracks" class="tracks" aria-label="مسارات برنامج آمن لطلاب المؤسسات التعليمية (Aamn program tracks for students)">
     <h2>مسارات برنامج «آمن» لطلاب المؤسسات التعليمية<span class="en" lang="en" dir="ltr">Aamn program tracks for students in educational institutions</span></h2>
@@ -359,6 +414,27 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
     <p class="sum-pledge" id="sum-pledge"></p>
     <p class="sum-tags"><span>#وطن_آمن · #لا_تفتح_مجال</span><span>#أتوقف_أتحقق_أبلّغ</span></p>
     <p class="fineprint">لبدء مشاركة جديدة اضغط «مشاركة جديدة» في أعلى الصفحة.<span class="en" lang="en" dir="ltr">To start a new participation, press “New participation” at the top of the page.</span></p>
+  </section>
+  <section class="cards-sec" id="cards" aria-labelledby="cards-h">
+    <h2 id="cards-h">بطاقات المشاركين<span class="en" lang="en" dir="ltr">Participant cards</span></h2>
+    <p class="intro">بطاقة بلا صورة ولا وجه: اسم أول وحرف، وإنجاز مهامك، والتزامك. يمتلئ المؤشر تحت الشعار كلما أتممتَ مهمة.<span class="en" lang="en" dir="ltr">A card with no photo or face: a first name and initial, your mission progress, and your commitment. The meter under the logo fills as you complete each mission.</span></p>
+    <div class="mycard">
+      <div class="panel">
+        <label for="mc-name">الاسم الأول وأول حرف من الأسرة<span class="en" lang="en" dir="ltr">First name and the family initial</span></label>
+        <input id="mc-name" type="text" maxlength="20" autocomplete="off" placeholder="مثال: سلمان ا. · e.g. Salman A.">
+        <p class="err" id="mc-err" role="alert" hidden></p>
+        <p class="fineprint">لا يُرسل الاسم ولا يُحفظ؛ يبقى في صفحتك فقط.<span class="en" lang="en" dir="ltr">The name is not sent or saved; it stays on your page only.</span></p>
+      </div>
+      <div id="mc-live" aria-live="polite"></div>
+    </div>
+    <h3 class="sub-h">أمثلة توضيحية<span class="en" lang="en" dir="ltr">Illustrative examples</span></h3>
+    <div class="pc-stage" id="pc-stage" role="region" aria-roledescription="carousel" aria-label="أمثلة على بطاقات المشاركين (Examples of participant cards)" tabindex="0">
+      <button class="pc-nav pc-prev" id="pc-prev" type="button" aria-label="البطاقة السابقة (Previous card)">›</button>
+      <button class="pc-nav pc-next" id="pc-next" type="button" aria-label="البطاقة التالية (Next card)">‹</button>
+      <div class="pc-slides" id="pc-slides"></div>
+      <div class="pc-bar"><span class="pc-bar" id="pc-dots" style="margin:0"></span><button class="pc-pause" id="pc-pause" type="button">إيقاف · Pause</button></div>
+    </div>
+    <p class="fineprint">الأسماء في الأمثلة افتراضية. البطاقة صادرة عن مبادرة قسم الدبلوما، وليست شهادة أو اعتمادًا من الهيئة الوطنية للأمن السيبراني.<span class="en" lang="en" dir="ltr">The names in the examples are fictional. The card is issued by the Diploma Section initiative and is not a certificate or endorsement from the National Cybersecurity Authority.</span></p>
   </section>
 </main>
 
@@ -535,6 +611,7 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   }
 
   function refresh() {
+    if (pcReady) renderMyCard();
     var done = ['m1', 'm2', 'm3'].map(function (m) { return Object.keys(ans[m]).length === deck[m].length; }).concat([act !== null]);
     var steps = document.querySelectorAll('#progress .step');
     for (var i = 0; i < steps.length; i++) steps[i].setAttribute('data-done', done[i] ? 'true' : 'false');
@@ -558,6 +635,75 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   });
 
   deal(); ['m1', 'm2', 'm3'].forEach(renderMission); renderActs(); refresh();
+
+
+  /* ===== بطاقات المشاركين: بلا وجه، مؤشر إنجاز، ولا يُحفظ شيء ===== */
+  var pcReady = false;
+  var PC_MISS = [['أقرأ الخطر', 'Read the risk'], ['أتحقق قبل أن أفتح', 'Verify before I open'], ['أحمي بصمتي', 'Protect my footprint']];
+  var PC_LV = [
+    { c: '#8A9A92', ar: 'ابدأ مهمتك الأولى', en: 'Start your first mission' },
+    { c: '#6A2AA0', ar: 'المستوى ١: بداية', en: 'Level 1: Getting started' },
+    { c: '#1F6DBE', ar: 'المستوى ٢: تقدّم', en: 'Level 2: Rising' },
+    { c: '#0B6B3F', ar: 'المستوى ٣: إنجاز كامل', en: 'Level 3: Complete' }];
+  function pcard(d) {
+    var c = el('article', 'pcard'); c.setAttribute('aria-label', 'بطاقة ' + d.name);
+    if (d.example) c.appendChild(el('span', 'ex', 'مثال توضيحي · Example'));
+    c.appendChild(el('div', 'bar'));
+    var lg = el('div', 'logos');
+    [['daf-white.png', 'شعار مدارس دار الفرسان (Dar Al-Forsan Schools logo)'], ['diploma-white.png', 'شعار قسم الدبلوما (Diploma Section logo)']].forEach(function (x) { var i = el('img'); i.src = x[0]; i.alt = x[1]; lg.appendChild(i); });
+    c.appendChild(lg); c.appendChild(el('p', 'tagline', '#وطن_آمن · #لا_تفتح_مجال'));
+    var cnt = d.miss.filter(Boolean).length, lv = PC_LV[cnt]; c.style.setProperty('--lv', lv.c);
+    var nc = el('div', 'nca'), ni = el('img'); ni.src = 'nca.png'; ni.alt = 'شعار الهيئة الوطنية للأمن السيبراني (National Cybersecurity Authority logo)'; nc.appendChild(ni); c.appendChild(nc);
+    var mt = el('div', 'meter'); mt.setAttribute('role', 'img'); mt.setAttribute('aria-label', AR(cnt) + ' من ٣ مهام منجزة (' + cnt + ' of 3 missions completed)');
+    d.miss.forEach(function (m) { mt.appendChild(el('i', m ? 'on' : '')); }); c.appendChild(mt);
+    c.appendChild(bi('p', 'initname', 'مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', 'Diploma Section Initiative for Cyber and National Intellectual Awareness'));
+    c.appendChild(el('div', 'name', d.name));
+    c.appendChild(bi('div', 'role', 'مشارك في مبادرة قسم الدبلوما', 'Diploma Section initiative participant'));
+    c.appendChild(bi('div', 'level', lv.ar, lv.en));
+    var bd = el('div', 'badges');
+    PC_MISS.forEach(function (m, i) { var b = el('span', 'badge' + (d.miss[i] ? ' on' : '')); b.appendChild(el('b', null, m[0])); var e = el('span', 'en', m[1]); e.setAttribute('lang', 'en'); e.setAttribute('dir', 'ltr'); b.appendChild(e); bd.appendChild(b); });
+    c.appendChild(bd);
+    if (d.act !== null && d.act !== undefined) c.appendChild(bi('div', 'pledge', 'تعهدي: ' + ACTS[d.act], 'My pledge: ' + ACTS_EN[d.act]));
+    var tg = el('div', 'tags'); ['#وطن_آمن', '#لا_تفتح_مجال'].forEach(function (t) { tg.appendChild(el('span', null, t)); }); c.appendChild(tg);
+    c.appendChild(el('span', 'month', 'نوفمبر 2026 · November 2026'));
+    return c;
+  }
+  function pcName() {
+    var n = ($('mc-name').value || '').replace(/\s+/g, ' ').trim(), err = '';
+    if (n) {
+      if (n.length < 2) err = 'اكتب اسمًا من حرفين على الأقل. · Enter a name of 2+ characters.';
+      else if (/[0-9٠-٩@:\/]/.test(n)) err = 'لا أرقام ولا رموز في الاسم. · No digits or symbols in the name.';
+      else if (n.split(' ').length > 3) err = 'اكتب الاسم الأول وأول حرف فقط. · First name and initial only.';
+    }
+    var box = $('mc-err'); box.hidden = !err; box.textContent = err;
+    return err || !n ? 'اسم المشارك' : n;
+  }
+  function renderMyCard() {
+    var done = ['m1', 'm2', 'm3'].map(function (m) { return deck[m] && Object.keys(ans[m]).length === deck[m].length ? 1 : 0; });
+    var live = $('mc-live'); live.textContent = '';
+    live.appendChild(pcard({ name: pcName(), miss: done, act: act }));
+  }
+  $('mc-name').addEventListener('input', renderMyCard);
+  var PC_SAMPLES = [
+    { name: 'سلمان ا.', miss: [1, 1, 1], act: 0 }, { name: 'نورة ع.', miss: [1, 1, 0], act: 1 }, { name: 'ريماس م.', miss: [1, 1, 1], act: 2 },
+    { name: 'يزيد ح.', miss: [1, 0, 0], act: 3 }, { name: 'لينا ك.', miss: [1, 0, 1], act: 1 }];
+  (function () {
+    var box = $('pc-slides'), dotsBox = $('pc-dots'), cur = 0, timer = null, playing = true, held = false, sl = [], dt = [];
+    PC_SAMPLES.forEach(function (d, i) {
+      d.example = true; var s = el('div', 'pc-slide'); s.appendChild(pcard(d)); box.appendChild(s); sl.push(s);
+      var b = el('button', 'pc-dot'); b.type = 'button'; b.setAttribute('aria-label', 'الانتقال إلى البطاقة ' + AR(i + 1) + ' (Go to card ' + (i + 1) + ')');
+      b.addEventListener('click', function () { show(i); start(); }); dotsBox.appendChild(b); dt.push(b);
+    });
+    function show(n) { cur = (n + sl.length) % sl.length; sl.forEach(function (s, i) { s.classList.toggle('on', i === cur); dt[i].setAttribute('aria-current', i === cur ? 'true' : 'false'); }); }
+    function stop() { clearInterval(timer); timer = null; } function start() { stop(); if (playing && !held) timer = setInterval(function () { show(cur + 1); }, 4500); }
+    $('pc-prev').addEventListener('click', function () { show(cur - 1); start(); }); $('pc-next').addEventListener('click', function () { show(cur + 1); start(); });
+    $('pc-pause').addEventListener('click', function () { playing = !playing; this.textContent = playing ? 'إيقاف · Pause' : 'تشغيل · Play'; start(); });
+    var st = $('pc-stage'); st.addEventListener('mouseenter', function () { held = true; start(); }); st.addEventListener('mouseleave', function () { held = false; start(); });
+    st.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { show(cur + 1); start(); } else if (e.key === 'ArrowRight') { show(cur - 1); start(); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    show(0); start();
+  })();
+  pcReady = true; renderMyCard();
 
   /* معرض ملصقات آمن: يتحرك تلقائيًّا دائمًا، مع زر إيقاف */
   (function () {
