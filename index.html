@@ -295,7 +295,7 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   <div class="title-block">
     <img class="emblem-bg" src="emblem-outline.png" alt="" aria-hidden="true">
     <h1 class="title">مبادرة قسم الدبلوما<br>للوعي السيبراني والفكري الوطني<span class="en" lang="en" dir="ltr">Diploma Section Initiative for Cyber and National Intellectual Awareness</span></h1>
-    <p class="occasion">تزامنًا مع «الحملة الوطنية للتوعية بالأمن السيبراني» في «الشهر العالمي للتوعية بالأمن السيبراني» (أكتوبر من كل عام)، التي أُطلقت <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">نسختها السادسة</a> في 1 أكتوبر 2026، وتفعيل تحويل العملية التعليمية إلى <b class="tag">#التعليم_عن_بعد</b><span class="en" lang="en" dir="ltr">In conjunction with the National Cybersecurity Awareness Campaign during Global Cybersecurity Awareness Month (every October), whose <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">sixth edition</a> launched on 1 October 2026, and activating the shift of the educational process to remote learning (<bdi>#التعليم_عن_بعد</bdi>).</span></p>
+    <p class="occasion">تزامنًا مع «الحملة الوطنية للتوعية بالأمن السيبراني» في «الشهر العالمي للتوعية بالأمن السيبراني» (أكتوبر من كل عام)، التي أُطلقت <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">نسختها السادسة</a> في 1 أكتوبر 2026.<span class="en" lang="en" dir="ltr">In conjunction with the National Cybersecurity Awareness Campaign during Global Cybersecurity Awareness Month (every October), whose <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">sixth edition</a> launched on 1 October 2026.</span></p>
     <p class="date-chip"><span class="dc-ar">نوفمبر - ديسمبر <bdi dir="ltr">2026</bdi></span><span class="dc-en" lang="en" dir="ltr">November - December 2026</span></p>
     <p class="years"><span dir="ltr">1448 - 1449</span> هـ <span class="sep">|</span> <span dir="ltr">2026 - 2027</span> م<span class="en" lang="en" dir="ltr">1448–1449 AH · 2026–2027 CE</span></p>
     
@@ -418,14 +418,14 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
         <label for="mc-name">الاسم الأول وأول حرف من الأسرة<span class="en" lang="en" dir="ltr">First name and the family initial</span></label>
         <input id="mc-name" type="text" maxlength="20" autocomplete="off" placeholder="مثال: سلمان ا. · e.g. Salman A.">
         <p class="err" id="mc-err" role="alert" hidden></p>
-        <p class="mc-next">بعد كتابة اسمك: أكمل المهام لتمتلئ خانات المؤشر، ثم احفظ بطاقتك أو شاركها.<span class="en" lang="en" dir="ltr">After entering your name: complete the missions to fill the meter, then save or share your card.</span></p>
+        <p class="mc-next">بعد كتابة اسمك: أكمل المهام لتمتلئ خانات المؤشر، ثم احفظ بطاقتك أو أرسلها إلى معلمك.<span class="en" lang="en" dir="ltr">After entering your name: complete the missions to fill the meter, then save your card or send it to your teacher.</span></p>
         <div class="mc-actions">
-          <button class="mc-btn primary" id="mc-share" type="button">مشاركة<span class="en" lang="en" dir="ltr">Share</span></button>
+          <button class="mc-btn primary" id="mc-share" type="button">إرسال للمعلم عبر واتساب<span class="en" lang="en" dir="ltr">Send to your teacher on WhatsApp</span></button>
           <button class="mc-btn" id="mc-png" type="button">حفظ كصورة<span class="en" lang="en" dir="ltr">Save as image</span></button>
           <button class="mc-btn" id="mc-pdf" type="button">تصدير PDF<span class="en" lang="en" dir="ltr">Export PDF</span></button>
         </div>
         <p class="fineprint" id="mc-status" role="status"></p>
-        <p class="fineprint">لا يُرسل الاسم ولا يُحفظ، والتاريخ والوقت من ساعة جهازك؛ كل شيء يبقى في صفحتك فقط.<span class="en" lang="en" dir="ltr">The name is not sent or saved, and the date and time come from your device clock; everything stays on your page.</span></p>
+        <p class="fineprint">لا تُرسل الصفحة اسمك ولا تحفظه، والتاريخ والوقت من ساعة جهازك؛ وتصل بطاقتك إلى المعلم فقط إذا اخترت أنت إرسالها عبر واتساب.<span class="en" lang="en" dir="ltr">This page does not send or save your name, and the date and time come from your device clock; your card reaches the teacher only if you choose to send it on WhatsApp.</span></p>
       </div>
       <div id="mc-live" aria-live="polite"></div>
     </div>
@@ -832,16 +832,18 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   }
   $('mc-png').addEventListener('click', function () { withCard(function (cv) { return toBlob(cv, 'image/png').then(function (b) { saveBlob(b, fname('png')); setStatus('تم حفظ البطاقة صورةً. إن لم تظهر في معرض الصور فابحث عنها في التنزيلات.', 'Card saved as an image. If it is not in your photo gallery, look in Downloads.'); }); }); });
   $('mc-pdf').addEventListener('click', function () { withCard(function (cv) { var f = flatten(cv); return toBlob(f, 'image/jpeg', 0.93).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { saveBlob(buildPdf(new Uint8Array(buf), f.width, f.height), fname('pdf')); setStatus('تم تصدير البطاقة بصيغة PDF.', 'Card exported as a PDF.'); }); }); });
+  var TEACHER_WA = '966503699290';
   $('mc-share').addEventListener('click', function () {
     withCard(function (cv) {
       return toBlob(cv, 'image/png').then(function (b) {
-        var file = null; try { file = new File([b], fname('png'), { type: 'image/png' }); } catch (e) {}
-        var data = { title: 'مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', text: 'شاركتُ في مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني #وطن_آمن #لا_تفتح_مجال', url: location.href };
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { data.files = [file]; }
-        if (navigator.share) {
-          return navigator.share(data).then(function () { setStatus('شكرًا لمشاركتك!', 'Thanks for sharing!'); }, function (e) { if (e && e.name === 'AbortError') setStatus('', ''); else throw e; });
-        }
-        saveBlob(b, fname('png')); setStatus('المشاركة المباشرة غير متاحة في هذا المتصفح، فحُفظت البطاقة صورةً لتشاركها بنفسك.', 'Direct sharing is not available in this browser, so the card was saved as an image for you to share.');
+        saveBlob(b, fname('png'));
+        var nm = curCard.name || '';
+        var msg = 'السلام عليكم، أنا ' + nm + '. أرسل لكم بطاقة مشاركتي في مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني #وطن_آمن #لا_تفتح_مجال' + '\n\n' + 'Peace be upon you. I am ' + nm + '. I am sending you my participation card for the Diploma Section Initiative for Cyber and National Intellectual Awareness #وطن_آمن #لا_تفتح_مجال';
+        var url = 'https://wa.me/' + TEACHER_WA + '?text=' + encodeURIComponent(msg);
+        var box = $('mc-status'); box.textContent = '';
+        box.appendChild(document.createTextNode('حُفظت بطاقتك صورةً. اضغط الزر التالي لفتح محادثة المعلم، ثم أرفق الصورة المحفوظة بزر المرفقات 📎 وأرسلها. '));
+        var a = el('a', 'mc-btn primary', 'فتح واتساب للمعلم'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'inline-block'; a.style.textDecoration = 'none'; a.style.color = '#fff'; a.style.padding = '10px 18px'; a.style.marginTop = '8px'; box.appendChild(a);
+        var e = el('span', 'en', 'Your card was saved as an image. Tap the button to open the teacher’s chat, then attach the saved image with the 📎 button and send it.'); e.setAttribute('lang', 'en'); e.setAttribute('dir', 'ltr'); box.appendChild(e);
       });
     });
   });
