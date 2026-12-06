@@ -55,7 +55,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.5; margin: 0; text
 h2 { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 800; margin-top: 4px; }
 p { margin: 0; }
 /* English companion lines: smaller and quieter than the Arabic, so the page reads Arabic first without looking crowded */
-.en { display: block; direction: ltr; text-align: inherit; font-family: var(--font-body); font-size: .8em; font-weight: 400; line-height: 1.55; color: var(--muted); margin-top: 2px; letter-spacing: .003em; }
+.en { display: block; direction: ltr; text-align: inherit; font-family: var(--font-body); font-size: .8em; font-size: max(.8em, 11.5px); font-weight: 400; line-height: 1.55; color: var(--muted); margin-top: 2px; letter-spacing: .003em; }
 .hero .en { color: rgba(242,247,243,.8); }
 h2 .en { font-size: .52em; font-weight: 600; margin-top: 0; font-family: var(--font-display); }
 .title .en { font-size: .46em; font-weight: 600; line-height: 1.45; margin-top: 8px; }
@@ -96,6 +96,8 @@ h2 .en { font-size: .52em; font-weight: 600; margin-top: 0; font-family: var(--f
 .tag { color: #9BE7C0; font-family: var(--font-display); }
 .date-chip { display: inline-flex; align-items: center; gap: 10px; margin: 14px auto 0; padding: 4px 18px; border-radius: 999px; background: var(--dp-grad); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.6; box-shadow: 0 0 14px rgba(155,99,214,.35); }
 .date-chip .dc-en { font-weight: 600; font-size: .85em; opacity: .92; padding-inline-start: 10px; border-inline-start: 1px solid rgba(255,255,255,.55); }
+.date-chip .dc-ar, .date-chip .dc-en { white-space: nowrap; }
+@media (max-width: 480px) { .date-chip { flex-direction: column; gap: 0; border-radius: 22px; padding: 4px 22px; } .date-chip .dc-en { padding-inline-start: 0; border-inline-start: 0; } }
 .verse-en { margin: 0; font-size: .95rem; color: rgba(242,247,243,.8); font-style: italic; }
 .lede { max-width: 36em; margin: 8px auto 0; color: rgba(242,247,243,.92); }
 
@@ -248,8 +250,9 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 .pcard .badge.on { border-color: #7DF0B5; background: rgba(57,255,160,.16); } .pcard .badge.on b::before { content: "✓ "; }
 .pcard .pledge { margin: 10px 14px 0; padding: 7px 10px; border-radius: 12px; background: rgba(255,255,255,.1); font-weight: 700; font-size: .85rem; line-height: 1.7; }
 .pcard .tags { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+.pcard .month .en { color: rgba(255,255,255,.92); font-size: 11.5px; margin: 0; }
 .pcard .tags span { font-family: var(--font-display); font-weight: 800; font-size: .8rem; padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.45); }
-.pcard .month { display: inline-block; margin-top: 8px; padding: 0 14px; border-radius: 999px; background: var(--dp-grad); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .8rem; }
+.pcard .month { display: inline-block; margin-top: 8px; padding: 2px 18px; line-height: 1.45; border-radius: 999px; background: var(--dp-grad); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: .8rem; }
 .pcard .ex { position: absolute; top: 14px; inset-inline-start: 10px; z-index: 1; padding: 0 10px; border-radius: 999px; background: #FFF3CD; color: #3D2B00; font-size: .72rem; font-weight: 700; line-height: 1.6; }
 .pc-stage { position: relative; margin-top: 14px; padding: 16px 0 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
 .pc-slides { display: grid; }
@@ -272,6 +275,20 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 @media (forced-colors: active) { .pcard, .pc-stage, .mycard .panel { border: 1px solid CanvasText; } }
 @media (prefers-reduced-motion: reduce) { .pc-slide, .pc-slide.on { transition: none; } }
 .sub-h { margin-top: 26px; font-size: 1.2rem; font-weight: 800; } .sub-h .en { font-size: .6em; font-family: var(--font-display); }
+
+.pcard .stamp { margin: 10px 14px 0; font-size: .8rem; line-height: 1.55; }
+.pcard .stamp b { display: block; font-family: var(--font-display); font-size: .78rem; opacity: .9; }
+.pcard .stamp .v { display: block; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pcard .stamp .en { font-variant-numeric: tabular-nums; }
+.mc-next { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-weight: 600; font-size: .95rem; }
+.mc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.mc-btn { min-height: 48px; padding: 4px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; line-height: 1.3; text-align: center; }
+.mc-btn .en { font-size: .68em; font-weight: 500; margin: 0; }
+.mc-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mc-btn.primary .en { color: rgba(255,255,255,.85); }
+.mc-btn:disabled { opacity: .55; cursor: progress; }
+.mc-btn:focus-visible { outline: 3px solid var(--dp-blue); outline-offset: 2px; }
+#mc-status { font-weight: 600; color: var(--fg); min-height: 1.4em; }
 </style>
 </head>
 <body>
@@ -414,7 +431,14 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
         <label for="mc-name">الاسم الأول وأول حرف من الأسرة<span class="en" lang="en" dir="ltr">First name and the family initial</span></label>
         <input id="mc-name" type="text" maxlength="20" autocomplete="off" placeholder="مثال: سلمان ا. · e.g. Salman A.">
         <p class="err" id="mc-err" role="alert" hidden></p>
-        <p class="fineprint">لا يُرسل الاسم ولا يُحفظ؛ يبقى في صفحتك فقط.<span class="en" lang="en" dir="ltr">The name is not sent or saved; it stays on your page only.</span></p>
+        <p class="mc-next">بعد كتابة اسمك: أكمل المهام لتمتلئ خانات المؤشر، ثم احفظ بطاقتك أو شاركها.<span class="en" lang="en" dir="ltr">After entering your name: complete the missions to fill the meter, then save or share your card.</span></p>
+        <div class="mc-actions">
+          <button class="mc-btn primary" id="mc-share" type="button">مشاركة<span class="en" lang="en" dir="ltr">Share</span></button>
+          <button class="mc-btn" id="mc-png" type="button">حفظ كصورة<span class="en" lang="en" dir="ltr">Save as image</span></button>
+          <button class="mc-btn" id="mc-pdf" type="button">تصدير PDF<span class="en" lang="en" dir="ltr">Export PDF</span></button>
+        </div>
+        <p class="fineprint" id="mc-status" role="status"></p>
+        <p class="fineprint">لا يُرسل الاسم ولا يُحفظ، والتاريخ والوقت من ساعة جهازك؛ كل شيء يبقى في صفحتك فقط.<span class="en" lang="en" dir="ltr">The name is not sent or saved, and the date and time come from your device clock; everything stays on your page.</span></p>
       </div>
       <div id="mc-live" aria-live="polite"></div>
     </div>
@@ -629,13 +653,23 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 
 
   /* ===== بطاقات المشاركين: بلا وجه، مؤشر إنجاز، ولا يُحفظ شيء ===== */
-  var pcReady = false;
+  var pcReady = false, curCard = null;
   var PC_MISS = [['أقرأ الخطر', 'Read the risk'], ['أتحقق قبل أن أفتح', 'Verify before I open'], ['أحمي بصمتي', 'Protect my footprint']];
   var PC_LV = [
     { c: '#8A9A92', ar: 'ابدأ مهمتك الأولى', en: 'Start your first mission' },
     { c: '#6A2AA0', ar: 'المستوى ١: بداية', en: 'Level 1: Getting started' },
     { c: '#1F6DBE', ar: 'المستوى ٢: تقدّم', en: 'Level 2: Rising' },
     { c: '#0B6B3F', ar: 'المستوى ٣: إنجاز كامل', en: 'Level 3: Complete' }];
+  /* تاريخ ووقت المشاركة: آخر تقدّم في المهام، من ساعة الجهاز */
+  var stampAt = new Date(), lastSig = null;
+  function fmtStamp(dt) {
+    var ar, en;
+    try {
+      ar = dt.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + dt.toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', hour12: true });
+      en = dt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + dt.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+    } catch (e) { ar = en = dt.toString(); }
+    return { ar: ar, en: en };
+  }
   function pcard(d) {
     var c = el('article', 'pcard'); c.setAttribute('aria-label', 'بطاقة ' + d.name);
     if (d.example) c.appendChild(el('span', 'ex', 'مثال توضيحي · Example'));
@@ -656,7 +690,13 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
     c.appendChild(bd);
     if (d.act !== null && d.act !== undefined) c.appendChild(bi('div', 'pledge', 'تعهدي: ' + ACTS[d.act], 'My pledge: ' + ACTS_EN[d.act]));
     var tg = el('div', 'tags'); ['#وطن_آمن', '#لا_تفتح_مجال'].forEach(function (t) { tg.appendChild(el('span', null, t)); }); c.appendChild(tg);
-    c.appendChild(el('span', 'month', 'نوفمبر - ديسمبر 2026 · November - December 2026'));
+    if (d.stamp) {
+      var st = fmtStamp(d.stamp), sb = el('div', 'stamp');
+      var sl2 = el('b', null, 'تاريخ ووقت المشاركة'), sle = el('span', 'en', 'Participation date & time'); sle.setAttribute('lang', 'en'); sle.setAttribute('dir', 'ltr'); sl2.appendChild(sle); sb.appendChild(sl2);
+      sb.appendChild(el('span', 'v', st.ar)); var se = el('span', 'en', st.en); se.setAttribute('lang', 'en'); se.setAttribute('dir', 'ltr'); sb.appendChild(se);
+      c.appendChild(sb);
+    }
+    c.appendChild(bi('span', 'month', 'نوفمبر - ديسمبر 2026', 'November - December 2026'));
     return c;
   }
   function pcName() {
@@ -671,8 +711,12 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   }
   function renderMyCard() {
     var done = ['m1', 'm2', 'm3'].map(function (m) { return deck[m] && Object.keys(ans[m]).length === deck[m].length ? 1 : 0; });
-    var live = $('mc-live'); live.textContent = '';
-    live.appendChild(pcard({ name: pcName(), miss: done, act: act }));
+    var sig = done.join('') + '|' + act;
+    if (lastSig !== null && sig !== lastSig) stampAt = new Date();
+    lastSig = sig;
+    var nm = pcName(), live = $('mc-live'); live.textContent = '';
+    curCard = { name: nm, miss: done, act: act, stamp: stampAt, ok: nm !== 'اسم المشارك' };
+    live.appendChild(pcard(curCard));
   }
   $('mc-name').addEventListener('input', renderMyCard);
   var PC_SAMPLES = [
@@ -694,6 +738,154 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
     show(0); start();
   })();
+
+  /* ===== حفظ البطاقة صورةً أو PDF ومشاركتها: رسم مباشر على canvas بلا مكتبات ===== */
+  function loadImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error(src)); }; i.src = src; }); }
+  var cardImgsP = null;
+  function cardImgs() { if (!cardImgsP) cardImgsP = Promise.all(['daf-white.png', 'diploma-white.png', 'nca.png', 'emblem-outline.png'].map(loadImg)); return cardImgsP; }
+  function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  var FD = 'Cairo, Tajawal, system-ui, "Segoe UI", sans-serif', FB = 'Tajawal, Cairo, system-ui, "Segoe UI", sans-serif';
+  function paint(c, d, im, W, draw, H) {
+    var y = 0, cx = W / 2, cnt = d.miss.filter(Boolean).length, lv = PC_LV[cnt];
+    c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    function wrap(t, font, maxW, dir) {
+      c.direction = dir; c.font = font; var words = t.split(' '), lines = [], cur = '';
+      words.forEach(function (w) { var x = cur ? cur + ' ' + w : w; if (c.measureText(x).width > maxW && cur) { lines.push(cur); cur = w; } else cur = x; });
+      if (cur) lines.push(cur); return lines;
+    }
+    function txt(t, font, color, lh, maxW, dir) {
+      var lines = wrap(t, font, maxW, dir || 'rtl');
+      lines.forEach(function (l) { y += lh; if (draw) { c.fillStyle = color; c.fillText(l, cx, y - lh * 0.27); } });
+    }
+    if (draw) {
+      c.save(); rrect(c, 0, 0, W, H, 26); c.clip();
+      c.fillStyle = '#0B3D28'; c.fillRect(0, 0, W, H);
+      var em = im[3], eh = H * 0.62, ew = eh * em.width / em.height, off = document.createElement('canvas'); off.width = Math.ceil(ew); off.height = Math.ceil(eh);
+      var oc = off.getContext('2d'); oc.drawImage(em, 0, 0, off.width, off.height); oc.globalCompositeOperation = 'source-in'; oc.fillStyle = '#fff'; oc.fillRect(0, 0, off.width, off.height);
+      c.globalAlpha = .13; c.drawImage(off, cx - ew / 2, H * 0.66 - eh / 2, ew, eh); c.globalAlpha = 1;
+      var g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#6A2AA0'); g.addColorStop(1, '#1F6DBE'); c.fillStyle = g; c.fillRect(0, 0, W, 10);
+    }
+    y = 10 + 14;
+    var lh1 = 36, w1 = lh1 * im[0].width / im[0].height, w2 = lh1 * im[1].width / im[1].height, gap = 22, tw = w1 + w2 + gap, x0 = cx - tw / 2;
+    if (draw) { c.drawImage(im[1], x0, y, w2, lh1); c.drawImage(im[0], x0 + w2 + gap, y, w1, lh1); }
+    y += lh1 + 4;
+    txt('#وطن_آمن · #لا_تفتح_مجال', '700 15px ' + FD, '#F2F7F3', 24, W - 40);
+    y += 8;
+    var pw = 236, pad = 10, iw = pw - 2 * pad, ih = iw * im[2].height / im[2].width, ph = ih + 2 * pad, px = cx - pw / 2;
+    if (draw) {
+      c.save(); c.shadowColor = 'rgba(57,255,160,.5)'; c.shadowBlur = 16; c.fillStyle = '#fff'; rrect(c, px, y, pw, ph, 16); c.fill(); c.restore();
+      c.lineWidth = 3; c.strokeStyle = lv.c; rrect(c, px - 1.5, y - 1.5, pw + 3, ph + 3, 17); c.stroke();
+      c.drawImage(im[2], px + pad, y + pad, iw, ih);
+    }
+    y += ph + 12;
+    var sw = (pw - 14) / 3;
+    if (draw) d.miss.forEach(function (m, i) {
+      var sx = px + (2 - i) * (sw + 7);   // RTL: المهمة الأولى على اليمين
+      c.save(); rrect(c, sx, y, sw, 9, 5);
+      if (m) { c.shadowColor = lv.c; c.shadowBlur = 8; c.fillStyle = lv.c; c.fill(); } else { c.setLineDash([4, 3]); c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.55)'; c.stroke(); }
+      c.restore();
+    });
+    y += 9 + 8;
+    txt('مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', '700 15px ' + FD, '#F2F7F3', 24, W - 56);
+    txt('Diploma Section Initiative for Cyber and National Intellectual Awareness', '400 11.5px ' + FB, 'rgba(242,247,243,.82)', 16, W - 56, 'ltr');
+    y += 8;
+    txt(d.name, '800 26px ' + FD, '#FFFFFF', 36, W - 44);
+    txt('مشارك في مبادرة قسم الدبلوما', '400 14px ' + FB, 'rgba(242,247,243,.92)', 22, W - 40);
+    txt('Diploma Section initiative participant', '400 11px ' + FB, 'rgba(242,247,243,.8)', 15, W - 40, 'ltr');
+    y += 8;
+    c.direction = 'rtl'; c.font = '800 15px ' + FD; var lw = c.measureText(lv.ar).width; c.direction = 'ltr'; c.font = '600 11px ' + FB; lw = Math.max(lw, c.measureText(lv.en).width) + 36;
+    var lph = 46;
+    if (draw) { c.fillStyle = '#fff'; rrect(c, cx - lw / 2, y, lw, lph, 22); c.fill(); }
+    if (draw) { c.fillStyle = lv.c; c.direction = 'rtl'; c.font = '800 15px ' + FD; c.fillText(lv.ar, cx, y + 20); c.direction = 'ltr'; c.font = '600 11px ' + FB; c.fillText(lv.en, cx, y + 37); }
+    y += lph + 12;
+    var bw = 126, bh = 44, bg = 8, rows = [[0, 1], [2]];
+    rows.forEach(function (row) {
+      var rw = row.length * bw + (row.length - 1) * bg, rx = cx - rw / 2;
+      if (draw) row.forEach(function (idx, k) {
+        var on = d.miss[idx], bx = rx + (row.length - 1 - k) * (bw + bg);
+        c.fillStyle = on ? 'rgba(57,255,160,.16)' : 'rgba(255,255,255,.08)'; rrect(c, bx, y, bw, bh, 13); c.fill();
+        c.lineWidth = 1.2; c.strokeStyle = on ? '#7DF0B5' : 'rgba(255,255,255,.35)'; c.stroke();
+        var bt = (on ? '✓ ' : '') + PC_MISS[idx][0], fs = 12.5; c.fillStyle = '#F2F7F3'; c.direction = 'rtl'; c.font = '700 ' + fs + 'px ' + FD; while (c.measureText(bt).width > bw - 14 && fs > 9) { fs -= .5; c.font = '700 ' + fs + 'px ' + FD; } c.fillText(bt, bx + bw / 2, y + 19);
+        c.fillStyle = 'rgba(242,247,243,.78)'; c.direction = 'ltr'; c.font = '400 10px ' + FB; c.fillText(PC_MISS[idx][1], bx + bw / 2, y + 35);
+      });
+      y += bh + bg;
+    });
+    y += 4;
+    if (d.act !== null && d.act !== undefined) {
+      var a1 = wrap('تعهدي: ' + ACTS[d.act], '700 13px ' + FB, W - 72, 'rtl'), a2 = wrap('My pledge: ' + ACTS_EN[d.act], '400 11px ' + FB, W - 72, 'ltr');
+      var boxH = a1.length * 21 + a2.length * 16 + 16;
+      if (draw) { c.fillStyle = 'rgba(255,255,255,.1)'; rrect(c, 20, y, W - 40, boxH, 14); c.fill(); }
+      y += 8; txt('تعهدي: ' + ACTS[d.act], '700 13px ' + FB, '#FFFFFF', 21, W - 72); txt('My pledge: ' + ACTS_EN[d.act], '400 11px ' + FB, 'rgba(242,247,243,.82)', 16, W - 72, 'ltr'); y += 8;
+      y += 12;
+    }
+    var tags = ['#وطن_آمن', '#لا_تفتح_مجال'], tws = tags.map(function (t) { c.direction = 'rtl'; c.font = '800 12.5px ' + FD; return c.measureText(t).width + 24; }), ttot = tws[0] + tws[1] + 8;
+    if (draw) { var xr = cx + ttot / 2; tags.forEach(function (t, i) { var tw2 = tws[i], bx = xr - tw2; c.lineWidth = 1; c.strokeStyle = 'rgba(255,255,255,.5)'; rrect(c, bx, y, tw2, 24, 12); c.stroke(); c.fillStyle = '#F2F7F3'; c.direction = 'rtl'; c.font = '800 12.5px ' + FD; c.fillText(t, bx + tw2 / 2, y + 17); xr = bx - 8; }); }
+    y += 24 + 12;
+    if (d.stamp) {
+      var st = fmtStamp(d.stamp);
+      txt('تاريخ ووقت المشاركة · Participation date & time', '700 11.5px ' + FD, 'rgba(242,247,243,.9)', 18, W - 40);
+      txt(st.ar, '700 13px ' + FB, '#FFFFFF', 20, W - 40);
+      txt(st.en, '400 11.5px ' + FB, 'rgba(242,247,243,.85)', 16, W - 40, 'ltr');
+      y += 8;
+    }
+    c.direction = 'rtl'; c.font = '700 12.5px ' + FD; var mw = Math.max(c.measureText('نوفمبر - ديسمبر 2026').width, 150) + 36;
+    if (draw) { var g2 = c.createLinearGradient(cx - mw / 2, 0, cx + mw / 2, 0); g2.addColorStop(0, '#6A2AA0'); g2.addColorStop(1, '#1F6DBE'); c.fillStyle = g2; rrect(c, cx - mw / 2, y, mw, 40, 20); c.fill(); c.fillStyle = '#fff'; c.direction = 'rtl'; c.font = '700 12.5px ' + FD; c.fillText('نوفمبر - ديسمبر 2026', cx, y + 17); c.direction = 'ltr'; c.font = '600 10.5px ' + FB; c.fillText('November - December 2026', cx, y + 32); }
+    y += 40 + 18;
+    if (draw) c.restore();
+    return y;
+  }
+  function renderCanvas(d) {
+    var fonts = document.fonts ? Promise.all(['800 26px Cairo', '700 15px Cairo', '400 14px Tajawal', '700 13px Tajawal'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
+    return Promise.all([cardImgs(), fonts]).then(function (r) {
+      var im = r[0], W = 360, S = 3, t = document.createElement('canvas').getContext('2d'), H = Math.ceil(paint(t, d, im, W, false));
+      var cv = document.createElement('canvas'); cv.width = W * S; cv.height = H * S; var c = cv.getContext('2d'); c.scale(S, S); paint(c, d, im, W, true, H); return cv;
+    });
+  }
+  function toBlob(cv, type, q) { return new Promise(function (res, rej) { try { cv.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, type, q); } catch (e) { rej(e); } }); }
+  function buildPdf(jpeg, iw, ih) {
+    var enc = new TextEncoder(), parts = [], off = [0], len = 0;
+    function push(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; }
+    var PW = 595.28, PH = 841.89, M = 40, sc = Math.min((PW - 2 * M) / iw, (PH - 2 * M) / ih), w = iw * sc, h = ih * sc, x = (PW - w) / 2, yy = (PH - h) / 2;
+    push('%PDF-1.4\n');
+    off[1] = len; push('1 0 obj\n<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+    off[2] = len; push('2 0 obj\n<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n');
+    off[3] = len; push('3 0 obj\n<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + PW.toFixed(2) + ' ' + PH.toFixed(2) + ']/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>\nendobj\n');
+    off[4] = len; push('4 0 obj\n<</Type/XObject/Subtype/Image/Width ' + iw + '/Height ' + ih + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpeg.length + '>>\nstream\n'); push(jpeg); push('\nendstream\nendobj\n');
+    var ct = 'q ' + w.toFixed(2) + ' 0 0 ' + h.toFixed(2) + ' ' + x.toFixed(2) + ' ' + yy.toFixed(2) + ' cm /Im0 Do Q';
+    off[5] = len; push('5 0 obj\n<</Length ' + ct.length + '>>\nstream\n' + ct + '\nendstream\nendobj\n');
+    var xr = len, xs = 'xref\n0 6\n0000000000 65535 f \n';
+    for (var i = 1; i <= 5; i++) xs += ('0000000000' + off[i]).slice(-10) + ' 00000 n \n';
+    push(xs + 'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n' + xr + '\n%%EOF');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  function flatten(cv) { var f = document.createElement('canvas'); f.width = cv.width; f.height = cv.height; var c = f.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, f.width, f.height); c.drawImage(cv, 0, 0); return f; }
+  function saveBlob(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 5000); }
+  function fname(ext) { var d = curCard.stamp, p = function (n) { return (n < 10 ? '0' : '') + n; }; return 'Aamn-Diploma-card-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.' + ext; }
+  function setStatus(ar, en) { var b = $('mc-status'); b.textContent = ''; b.appendChild(document.createTextNode(ar)); if (en) { var e = el('span', 'en', en); e.setAttribute('lang', 'en'); e.setAttribute('dir', 'ltr'); b.appendChild(e); } }
+  function busy(on) { ['mc-share', 'mc-png', 'mc-pdf'].forEach(function (id) { $(id).disabled = on; }); }
+  function withCard(fn) {
+    renderMyCard();
+    if (!curCard.ok) { setStatus('اكتب اسمك أولًا (الاسم الأول وأول حرف من الأسرة).', 'Please enter your name first (first name and family initial).'); $('mc-name').focus(); return; }
+    busy(true); setStatus('جارٍ تجهيز البطاقة…', 'Preparing your card…');
+    var snap = { name: curCard.name, miss: curCard.miss.slice(), act: curCard.act, stamp: curCard.stamp };
+    renderCanvas(snap).then(fn).catch(function () { setStatus('تعذّر تجهيز البطاقة على هذا الجهاز. جرّب متصفحًا آخر.', 'Could not prepare the card on this device. Try another browser.'); }).then(function () { busy(false); });
+  }
+  $('mc-png').addEventListener('click', function () { withCard(function (cv) { return toBlob(cv, 'image/png').then(function (b) { saveBlob(b, fname('png')); setStatus('تم حفظ البطاقة صورةً. إن لم تظهر في معرض الصور فابحث عنها في التنزيلات.', 'Card saved as an image. If it is not in your photo gallery, look in Downloads.'); }); }); });
+  $('mc-pdf').addEventListener('click', function () { withCard(function (cv) { var f = flatten(cv); return toBlob(f, 'image/jpeg', 0.93).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { saveBlob(buildPdf(new Uint8Array(buf), f.width, f.height), fname('pdf')); setStatus('تم تصدير البطاقة بصيغة PDF.', 'Card exported as a PDF.'); }); }); });
+  $('mc-share').addEventListener('click', function () {
+    withCard(function (cv) {
+      return toBlob(cv, 'image/png').then(function (b) {
+        var file = null; try { file = new File([b], fname('png'), { type: 'image/png' }); } catch (e) {}
+        var data = { title: 'مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني', text: 'شاركتُ في مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني #وطن_آمن #لا_تفتح_مجال', url: location.href };
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) { data.files = [file]; }
+        if (navigator.share) {
+          return navigator.share(data).then(function () { setStatus('شكرًا لمشاركتك!', 'Thanks for sharing!'); }, function (e) { if (e && e.name === 'AbortError') setStatus('', ''); else throw e; });
+        }
+        saveBlob(b, fname('png')); setStatus('المشاركة المباشرة غير متاحة في هذا المتصفح، فحُفظت البطاقة صورةً لتشاركها بنفسك.', 'Direct sharing is not available in this browser, so the card was saved as an image for you to share.');
+      });
+    });
+  });
+
   pcReady = true; renderMyCard();
 
   /* معرض ملصقات آمن: يتحرك تلقائيًّا دائمًا، مع زر إيقاف */
