@@ -845,14 +845,22 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
   $('mc-share').addEventListener('click', function () {
     withCard(function (cv) {
       return toBlob(cv, 'image/png').then(function (b) {
-        saveBlob(b, fname('png'));
         var nm = curCard.name || '';
         var msg = 'السلام عليكم، أنا ' + nm + '. أرسل لكم بطاقة مشاركتي في مبادرة قسم الدبلوما للوعي السيبراني والفكري الوطني #وطن_آمن #لا_تفتح_مجال' + '\n\n' + 'Peace be upon you. I am ' + nm + '. I am sending you my participation card for the Diploma Section Initiative for Cyber and National Intellectual Awareness #وطن_آمن #لا_تفتح_مجال';
+        var file = null; try { file = new File([b], fname('png'), { type: 'image/png' }); } catch (e) {}
+        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          setStatus('اختر «واتساب» من قائمة المشاركة، ثم اختر محادثة المعلم (' + TEACHER_WA.replace(/^966/, '0') + ').', 'Choose “WhatsApp” in the share sheet, then pick the teacher’s chat (' + TEACHER_WA.replace(/^966/, '0') + ').');
+          return navigator.share({ files: [file], text: msg }).then(function () { setStatus('تمت المشاركة. تأكد أنها وصلت إلى محادثة المعلم.', 'Shared. Make sure it reached the teacher’s chat.'); }, function (e) { if (e && e.name === 'AbortError') setStatus('', ''); else { fallback(); } });
+        }
+        fallback();
+        function fallback() {
+        saveBlob(b, fname('png'));
         var url = 'https://wa.me/' + TEACHER_WA + '?text=' + encodeURIComponent(msg);
         var box = $('mc-status'); box.textContent = '';
         box.appendChild(document.createTextNode('حُفظت بطاقتك صورةً. اضغط الزر التالي لفتح محادثة المعلم، ثم أرفق الصورة المحفوظة بزر المرفقات 📎 وأرسلها. '));
         var a = el('a', 'mc-btn primary', 'فتح واتساب للمعلم'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'inline-block'; a.style.textDecoration = 'none'; a.style.color = '#fff'; a.style.padding = '10px 18px'; a.style.marginTop = '8px'; box.appendChild(a);
         var e = el('span', 'en', 'Your card was saved as an image. Tap the button to open the teacher’s chat, then attach the saved image with the 📎 button and send it.'); e.setAttribute('lang', 'en'); e.setAttribute('dir', 'ltr'); box.appendChild(e);
+        }
       });
     });
   });
