@@ -312,12 +312,11 @@ main h2::after { content: ""; display: block; width: 64px; height: 4px; border-r
 .mc-btn.primary { background: linear-gradient(90deg, #6A2AA0, #1F6DBE); border-color: transparent; }
 .mc-btn.primary:disabled { opacity: .55; }
 .link-btn, a { text-underline-offset: 3px; }
-.credits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 16px; text-align: center; }
-.credit { padding: 8px 12px; border: 1px solid rgba(242,247,243,.28); border-top: 3px solid transparent; border-image: var(--dp-grad) 1; background: rgba(255,255,255,.05); }
+.credits { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 16px auto 0; max-width: 420px; text-align: center; }
+.credit { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 84px; padding: 10px 12px; border: 1px solid rgba(242,247,243,.28); border-top: 3px solid transparent; border-image: var(--dp-grad) 1; background: rgba(255,255,255,.07); }
 .credit b { font-family: var(--font-display); font-size: .98rem; font-weight: 700; line-height: 1.5; display: block; }
-.credit .en { font-size: .78rem; margin-top: 1px; }
-.credit.principal { grid-column: 1 / -1; border-top-width: 4px; background: rgba(255,255,255,.1); padding-block: 12px; }
-.credit.principal b { font-size: 1.1rem; }
+.credit .en { font-size: .78rem; margin-top: 2px; line-height: 1.4; }
+@media (min-width: 700px) { .credits { grid-template-columns: repeat(3, 1fr); max-width: 760px; } }
 /* لمسات إضافية من هوية الدبلوما */
 .mission { position: relative; border-radius: 18px; padding: 14px 12px 18px; margin-block: 18px; background: linear-gradient(160deg, rgba(106,42,160,.07), rgba(31,109,190,.07)); border: 1.5px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 0 1.5px rgba(106,42,160,.22); }
 .mission:nth-of-type(even) { background: linear-gradient(200deg, rgba(31,109,190,.08), rgba(106,42,160,.06)); box-shadow: inset 0 0 0 1.5px rgba(31,109,190,.28); }
@@ -350,7 +349,7 @@ html[data-lang="en"] .inline-en .d { display: none; }
   <div class="title-block">
     <img class="emblem-bg" src="emblem-outline.png" alt="" aria-hidden="true">
     <h1 class="title">مبادرة قسم الدبلوما (بنين)<br>بمدارس دار الفرسان الأهلية<br>للتوعية بالأمن السيبراني<span class="en" lang="en" dir="ltr">Diploma Section Initiative (Boys) at Dar Al-Forsan National Schools for Cybersecurity Awareness</span></h1>
-    <p class="occasion">امتدادًا لـ«الحملة الوطنية للتوعية بالأمن السيبراني» في «الشهر العالمي للتوعية بالأمن السيبراني» (أكتوبر من كل عام)، التي أُطلقت <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">نسختها السادسة</a> في 1 أكتوبر 2026.<span class="en" lang="en" dir="ltr">As an extension of the National Cybersecurity Awareness Campaign during Global Cybersecurity Awareness Month (every October), whose <a href="https://sabq.org/article/0ya76yx" target="_blank" rel="noopener">sixth edition</a> launched on 1 October 2026.</span></p>
+    <p class="occasion">امتدادًا لـ«الحملة الوطنية للتوعية بالأمن السيبراني» في «الشهر العالمي للتوعية بالأمن السيبراني» (أكتوبر من كل عام)، التي أُطلقت <a href="https://nca.gov.sa/ar/news/national-campaign/" target="_blank" rel="noopener">نسختها السادسة</a> في 1 أكتوبر 2026.<span class="en" lang="en" dir="ltr">As an extension of the National Cybersecurity Awareness Campaign during Global Cybersecurity Awareness Month (every October), whose <a href="https://nca.gov.sa/ar/news/national-campaign/" target="_blank" rel="noopener">sixth edition</a> launched on 1 October 2026.</span></p>
     <p class="date-chip"><span class="dc-ar">نوفمبر - ديسمبر <bdi dir="ltr">2026</bdi></span><span class="dc-en" lang="en" dir="ltr">November - December 2026</span></p>
     <p class="years"><span dir="ltr">1448 - 1449</span> هـ <span class="sep">|</span> <span dir="ltr">2026 - 2027</span> م<span class="en" lang="en" dir="ltr">1448–1449 AH · 2026–2027 CE</span></p>
     <div class="credits" role="list" aria-label="الإشراف والتنفيذ (Supervision and implementation)">
