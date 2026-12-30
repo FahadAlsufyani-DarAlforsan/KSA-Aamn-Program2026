@@ -204,6 +204,34 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 .track:nth-child(2) b { color: var(--dp-blue); }
 .track p { margin-top: 6px; }
 .gal-note { margin-top: 8px; }
+
+/* ===== كاروسيل بطاقات المشاركين ===== */
+.cc { margin-top: 26px; }
+.cc-total { display: flex; align-items: center; gap: 12px; background: var(--dp-grad); color: #fff; border-radius: 14px; padding: 10px 16px; margin: 12px 0; }
+.cc-total b { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
+.cc-total .en { display: block; font-size: .8em; color: #fff; opacity: .92; }
+.cc-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--hero-bg); touch-action: pan-y; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.25); }
+.cc-stage:focus-visible { outline: 3px solid var(--dp-blue); outline-offset: 2px; }
+.cc-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.cc-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.cc-slide img { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.cc-prog { height: 6px; margin-top: 8px; border-radius: 99px; background: rgba(128,128,128,.28); overflow: hidden; }
+.cc-prog i { display: block; height: 100%; width: 0; background: var(--dp-grad); border-radius: 99px; transition: width .4s ease; }
+.cc-meta { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.cc-grade { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; }
+.cc-grade .en { display: inline; font-weight: 400; font-size: .85em; margin-inline-start: 6px; }
+.cc-count { font-variant-numeric: tabular-nums; font-size: .9rem; }
+.cc-pause { background: none; border: 1px solid currentColor; color: inherit; border-radius: 999px; padding: 0 14px; min-height: 40px; font: inherit; font-size: .85rem; cursor: pointer; }
+.cc-pause:focus-visible, .cc-chip:focus-visible { outline: 3px solid var(--dp-blue); outline-offset: 2px; }
+.cc-chips { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 700px) { .cc-chips { grid-template-columns: repeat(5, 1fr); } }
+.cc-chip { position: relative; overflow: hidden; width: 100%; text-align: start; font: inherit; cursor: pointer; color: #F2F7F3; background: #10231A; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; padding: 7px 10px 11px; min-height: 52px; }
+.cc-chip span.l { display: block; font-size: .8rem; line-height: 1.35; white-space: nowrap; }
+.cc-chip .en { display: block; font-size: .72rem; color: #C9D6CE; }
+.cc-chip b { font-family: var(--font-display); font-size: 1.05rem; }
+.cc-chip i { position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: 0; background: var(--dp-grad); }
+.cc-chip[aria-current="true"] { border-color: #fff; box-shadow: 0 0 0 1px #fff, 0 0 14px var(--neon-glow); }
+.cc-chip[aria-current="true"] i { transition: width .4s ease; }
 .sum-list li b { text-align: end; }
 .sum-tags span { display: block; font-family: var(--font-display); font-weight: 800; color: var(--accent); }
 /* التذييل: شريط داكن بشعارات بيضاء وعلامة مائية */
@@ -232,22 +260,6 @@ main section { position: relative; isolation: isolate; margin-top: 34px; }
 /* ===== بطاقات المشاركين (بلا وجه) ===== */
 .cards-sec { margin-top: 34px; }
 
-/* ===== لوحة الشرف (أعداد بلا أسماء) ===== */
-.honor { margin-top: 34px; }
-.hb-total { display: flex; align-items: center; gap: 14px; background: var(--dp-grad); color: #fff; border-radius: 16px; padding: 14px 18px; margin: 14px 0; }
-.hb-total b { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
-.hb-total .en, .hb-g .en { display: block; font-size: .8em; }
-.hb-total .en { color: #fff; opacity: .9; }
-.hb-g .en { color: #C9D6CE; }
-.hb-g { white-space: nowrap; }
-.hb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.hb-row { display: grid; grid-template-columns: minmax(128px, 42%) 1fr 2.2em; align-items: center; gap: 10px; background: #10231A; color: #F2F7F3; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 8px 12px; }
-.hb-bar { display: block; height: 10px; border-radius: 99px; background: rgba(255,255,255,.14); overflow: hidden; }
-.hb-bar i { display: block; height: 100%; width: var(--w); background: var(--dp-grad); border-radius: 99px; }
-.hb-n { font-family: var(--font-display); text-align: end; }
-.hb-fig { margin: 18px 0 8px; }
-.hb-fig img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.25); }
-.hb-fig figcaption { font-size: .9rem; margin-top: 6px; text-align: center; }
 .pcard { position: relative; isolation: isolate; overflow: hidden; width: min(100%, 290px); margin-inline: auto; border-radius: 18px; background: #0B3D28; color: #F2F7F3; padding: 0 0 12px; text-align: center;
   box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.25), 0 0 22px var(--neon-glow); }
 .pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; opacity: .13; -webkit-mask: url("emblem-outline.png") center 66% / auto 62% no-repeat; mask: url("emblem-outline.png") center 66% / auto 62% no-repeat; }
@@ -389,6 +401,18 @@ html[data-lang="en"] .inline-en .d { display: none; }
     <cite>المصدر: موقع الهيئة الوطنية للأمن السيبراني، <a href="https://nca.gov.sa/ar/aamn" target="_blank" rel="noopener">النسخة العربية</a> · <a href="https://nca.gov.sa/en/cyber-awareness/aamn/" target="_blank" rel="noopener">English page</a><span class="en" lang="en" dir="ltr">Source: National Cybersecurity Authority website, Arabic and English pages</span></cite>
     <p class="disclaimer">هذه مبادرة مدرسية في قسم الدبلوما (بنين)، وليست موقعًا رسميًّا ولا تابعة للهيئة الوطنية للأمن السيبراني. الاقتباس للتعريف بالبرنامج فقط.<span class="en" lang="en" dir="ltr">This is a school initiative of the Diploma Section. It is not an official site and is not affiliated with the National Cybersecurity Authority. The quote is for introducing the program only.</span></p>
   </figure>
+  <section id="cards-show" class="cc" aria-label="بطاقات الطلاب المشاركين (Participating students' cards)">
+    <h2>بطاقات الطلاب المشاركين<span class="en" lang="en" dir="ltr">Participating students’ cards</span></h2>
+    <p class="intro">فخورون بطلابنا المشاركين في المبادرة. البطاقات تتحرك تلقائيًّا، واضغط السهمين أو الصف للتنقل.<span class="en" lang="en" dir="ltr">We are proud of our participating students. The cards move automatically; press the arrows or a grade to navigate.</span></p>
+    <div class="cc-total"><b>147</b><span>بطاقة مشاركة صدرت<span class="en" lang="en" dir="ltr">participation cards issued</span></span></div>
+    <div class="cc-stage" id="cc-stage" role="region" aria-roledescription="carousel" aria-label="بطاقات المشاركين (Participant cards)" tabindex="0">
+      <button class="c-btn c-prev" id="cc-prev" type="button" aria-label="البطاقة السابقة (Previous card)">›</button>
+      <button class="c-btn c-next" id="cc-next" type="button" aria-label="البطاقة التالية (Next card)">‹</button>
+    </div>
+    <div class="cc-prog" aria-hidden="true"><i id="cc-prog"></i></div>
+    <div class="cc-meta"><span class="cc-grade" id="cc-grade"></span><span class="cc-count" id="cc-count"></span><button class="cc-pause" id="cc-pause" type="button">إيقاف · Pause</button></div>
+    <ul class="cc-chips" id="cc-chips" aria-label="الصفوف (Grades)"></ul>
+  </section>
     <section id="gallery" class="gallery" aria-label="ملصقات برنامج آمن (Aamn program posters)">
     <h2>#وطن_آمن #لا_تفتح_مجال<span class="en" lang="en" dir="ltr">Posters of the Aamn program</span></h2>
     <p class="intro">ملصقات برنامج «آمن» للتوعية بالأمن السيبراني، تتحرك تلقائيًّا. اضغط السهمين للتنقل.<span class="en" lang="en" dir="ltr">Posters of the “Aamn” cybersecurity awareness program, moving automatically. Use the arrows to browse.</span></p>
@@ -505,27 +529,6 @@ html[data-lang="en"] .inline-en .d { display: none; }
       <div id="mc-live" aria-live="polite"></div>
     </div>
     <p class="fineprint">البطاقة صادرة عن مبادرة قسم الدبلوما (بنين)، وليست شهادة أو اعتمادًا من الهيئة الوطنية للأمن السيبراني.<span class="en" lang="en" dir="ltr">The card is issued by the Diploma Section initiative and is not a certificate or endorsement from the National Cybersecurity Authority.</span></p>
-  </section>
-  <section class="honor" id="honor" aria-labelledby="honor-h">
-    <h2 id="honor-h">لوحة الشرف<span class="en" lang="en" dir="ltr">Honor board</span></h2>
-    <p class="intro">نفخر بكل طالب شارك في المبادرة. نعرض هنا الأعداد فقط، ولا ننشر أسماء الطلاب على هذه الصفحة حمايةً لخصوصيتهم.<span class="en" lang="en" dir="ltr">We are proud of every student who took part. Here we show numbers only; student names are not published on this page, to protect their privacy.</span></p>
-    <div class="hb-total"><b>147</b><span>بطاقة مشاركة صدرت<span class="en" lang="en" dir="ltr">participation cards issued</span></span></div>
-    <ul class="hb-list" aria-label="عدد بطاقات المشاركة لكل صف (Participation cards per grade)">
-        <li class="hb-row" style="--w:65%"><span class="hb-g">الصف الثالث<span class="en" lang="en" dir="ltr">Grade 3</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">13</b></li>
-        <li class="hb-row" style="--w:95%"><span class="hb-g">الصف الرابع<span class="en" lang="en" dir="ltr">Grade 4</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">19</b></li>
-        <li class="hb-row" style="--w:70%"><span class="hb-g">الصف الخامس<span class="en" lang="en" dir="ltr">Grade 5</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">14</b></li>
-        <li class="hb-row" style="--w:100%"><span class="hb-g">الصف السادس<span class="en" lang="en" dir="ltr">Grade 6</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">20</b></li>
-        <li class="hb-row" style="--w:90%"><span class="hb-g">الصف السابع<span class="en" lang="en" dir="ltr">Grade 7</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">18</b></li>
-        <li class="hb-row" style="--w:90%"><span class="hb-g">الصف الثامن (أ)<span class="en" lang="en" dir="ltr">Grade 8-A</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">18</b></li>
-        <li class="hb-row" style="--w:75%"><span class="hb-g">الصف الثامن (ب)<span class="en" lang="en" dir="ltr">Grade 8-B</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">15</b></li>
-        <li class="hb-row" style="--w:65%"><span class="hb-g">الصف التاسع<span class="en" lang="en" dir="ltr">Grade 9</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">13</b></li>
-        <li class="hb-row" style="--w:85%"><span class="hb-g">الصف العاشر<span class="en" lang="en" dir="ltr">Grade 10</span></span><span class="hb-bar" aria-hidden="true"><i></i></span><b class="hb-n">17</b></li>
-    </ul>
-    <figure class="hb-fig">
-      <img src="honor-sample.jpg" width="1280" height="720" loading="lazy" alt="بطاقة نموذجية باسم افتراضي (Sample card with a placeholder name)">
-      <figcaption>هكذا تبدو بطاقة المشاركة، والاسم هنا افتراضي.<span class="en" lang="en" dir="ltr">This is how a participation card looks; the name shown is a placeholder.</span></figcaption>
-    </figure>
-    <p class="fineprint">تُعرض بطاقات الطلاب بأسمائهم على شاشات المدرسة وفي قنواتها الداخلية فقط.<span class="en" lang="en" dir="ltr">Student cards with names are shown only on school screens and in the school's internal channels.</span></p>
   </section>
 </main>
 
@@ -990,6 +993,52 @@ html[data-lang="en"] .inline-en .d { display: none; }
     var x0 = null;
     car.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
     car.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); restart(); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    show(0); label(); start();
+  })();
+
+  /* كاروسيل بطاقات المشاركين: تلقائي، مع تحميل كسول للصور */
+  (function () {
+    var stage = $('cc-stage'); if (!stage) return;
+    var G = [['الصف الثالث','Grade 3',13],['الصف الرابع','Grade 4',19],['الصف الخامس','Grade 5',14],['الصف السادس','Grade 6',20],['الصف السابع','Grade 7',18],['الصف الثامن (أ)','Grade 8-A',18],['الصف الثامن (ب)','Grade 8-B',15],['الصف التاسع','Grade 9',13],['الصف العاشر','Grade 10',17]], total = 0, map = [], starts = [];
+    G.forEach(function (g, gi) { starts.push(total); for (var k = 0; k < g[2]; k++) map.push(gi); total += g[2]; });
+    var slides = [], chips = [], fills = [], cur = 0, timer = null, held = false;
+    var playing = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var gradeEl = $('cc-grade'), countEl = $('cc-count'), prog = $('cc-prog'), pb = $('cc-pause'), chipBox = $('cc-chips');
+    function pad(n) { return (n < 10 ? '00' : n < 100 ? '0' : '') + n; }
+    for (var i = 0; i < total; i++) {
+      var d = el('div', 'cc-slide'); d.setAttribute('role', 'group'); d.setAttribute('aria-roledescription', 'slide');
+      var g = G[map[i]]; d.setAttribute('aria-label', g[0] + ' · ' + g[1]);
+      d.setAttribute('data-src', 'cards/c' + pad(i + 1) + '.jpg'); stage.insertBefore(d, stage.querySelector('.c-prev')); slides.push(d);
+    }
+    G.forEach(function (g, gi) {
+      var li = el('li'), b = el('button', 'cc-chip'); b.type = 'button';
+      b.innerHTML = '<span class="l">' + g[0] + '<span class="en" lang="en" dir="ltr">' + g[1] + '</span></span><b>' + AR(g[2]) + '</b><i></i>';
+      b.addEventListener('click', function () { show(starts[gi]); start(); });
+      li.appendChild(b); chipBox.appendChild(li); chips.push(b); fills.push(b.querySelector('i'));
+    });
+    function load(n) { var s = slides[(n + total) % total]; if (s && !s.firstChild) { var im = new Image(); im.alt = s.getAttribute('aria-label') + ' (Participant card)'; im.decoding = 'async'; im.src = s.getAttribute('data-src'); s.appendChild(im); } }
+    function show(n) {
+      cur = (n + total) % total; var gi = map[cur];
+      load(cur); load(cur + 1); load(cur - 1);
+      for (var i = 0; i < total; i++) slides[i].classList.toggle('is-active', i === cur);
+      for (var k = 0; k < chips.length; k++) { var on = k === gi; chips[k].setAttribute('aria-current', on ? 'true' : 'false'); fills[k].style.width = on ? Math.round((cur - starts[k] + 1) / G[k][2] * 100) + '%' : (k < gi ? '100%' : '0'); }
+      prog.style.width = ((cur + 1) / total * 100) + '%';
+      gradeEl.innerHTML = G[gi][0] + '<span class="en" lang="en" dir="ltr">' + G[gi][1] + '</span>';
+      countEl.textContent = AR(cur + 1) + ' / ' + AR(total);
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { stop(); if (playing && !held) timer = setInterval(function () { show(cur + 1); }, 3500); }
+    function label() { pb.textContent = playing ? 'إيقاف · Pause' : 'تشغيل · Play'; pb.setAttribute('aria-pressed', playing ? 'false' : 'true'); }
+    $('cc-prev').addEventListener('click', function () { show(cur - 1); start(); });
+    $('cc-next').addEventListener('click', function () { show(cur + 1); start(); });
+    pb.addEventListener('click', function () { playing = !playing; label(); start(); });
+    stage.addEventListener('mouseenter', function () { held = true; start(); });
+    stage.addEventListener('mouseleave', function () { held = false; start(); });
+    stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { show(cur + 1); start(); } else if (e.key === 'ArrowRight') { show(cur - 1); start(); } });
+    var x0 = null;
+    stage.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    stage.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); start(); } });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
     show(0); label(); start();
   })();
